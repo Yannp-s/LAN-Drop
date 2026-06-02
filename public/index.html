@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LAN Drop</title>
+    <link rel="stylesheet" href="/app.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Same Wi-Fi file transfer</p>
+          <h1>LAN Drop</h1>
+          <p class="summary">Move large files between phones and computers through a browser, without cloud upload or a client install.</p>
+        </div>
+        <div class="status" id="status">Ready</div>
+      </section>
+
+      <section class="transfer">
+        <label class="dropzone" id="dropzone">
+          <input id="fileInput" type="file">
+          <span class="drop-title">Choose a file or drop it here</span>
+          <span class="drop-copy">The file is saved on the computer running LAN Drop.</span>
+        </label>
+        <button id="uploadButton" type="button">Send file</button>
+        <progress id="progress" value="0" max="100" hidden></progress>
+      </section>
+
+      <section class="files">
+        <div class="section-head">
+          <h2>Received files</h2>
+          <button id="refreshButton" type="button">Refresh</button>
+        </div>
+        <div id="fileList" class="file-list" aria-live="polite"></div>
+      </section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
