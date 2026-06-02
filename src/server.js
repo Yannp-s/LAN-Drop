@@ -61,11 +61,19 @@ async function main() {
   await app.listen({ host: config.host, port: config.port });
 
   const addresses = getLanAddresses(config.port);
-  const preferred = addresses[0] || `http://localhost:${config.port}`;
+  const preferred = addresses[0]?.url || `http://localhost:${config.port}`;
 
   console.log('\nLAN Drop is ready.');
   console.log(`Open on this computer: http://localhost:${config.port}`);
-  for (const address of addresses) console.log(`Open on another device: ${address}`);
+  if (addresses.length > 0) {
+    console.log(`Recommended phone address: ${preferred}`);
+    for (const item of addresses) {
+      console.log(`Open on another device: ${item.url}  (${item.name})`);
+    }
+  } else {
+    console.log('No usable LAN address was detected. Check Wi-Fi, hotspot, or firewall settings.');
+  }
+  console.log('If another device cannot open it, allow Node.js through Windows Firewall for private networks.');
   console.log(`Files are saved to: ${config.storageDir}\n`);
   qrcode.generate(preferred, { small: true });
 }

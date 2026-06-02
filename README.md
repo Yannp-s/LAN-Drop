@@ -22,6 +22,24 @@ npm start
 
 Open the local address printed in the terminal. On a phone, scan the QR code shown after startup.
 
+## Phone Cannot Open the Address
+
+Use the address marked as `Recommended phone address` first. On Windows, LAN Drop filters out common virtual adapters such as WSL, VMware, VirtualBox, and Docker, because phones usually cannot reach those addresses.
+
+If the phone still cannot open the page:
+
+1. Make sure the phone and computer are on the same Wi-Fi or hotspot.
+2. Check that the phone is opening the Wi-Fi address, not a virtual adapter address.
+3. Allow Node.js or TCP port `4545` through Windows Firewall.
+4. If the Wi-Fi is marked as a public network, switch it to a private/trusted network when you control that network.
+5. Some school, hotel, company, and guest Wi-Fi networks enable client isolation. In that case devices on the same Wi-Fi still cannot connect to each other.
+
+PowerShell firewall rule example, run as administrator:
+
+```powershell
+New-NetFirewallRule -DisplayName "LAN Drop 4545" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 4545 -Profile Private,Public
+```
+
 ## Configuration
 
 | Variable | Default | Description |
